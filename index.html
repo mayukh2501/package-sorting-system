@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Interactive A* pathfinding visualizer for an automated package sorting warehouse. Draw obstacles, watch the algorithm explore, and see packages routed to their bins." />
+  <title>A* Package Sorting System</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<div class="app-wrapper">
+
+  <!-- ========== SIDEBAR ========== -->
+  <aside class="sidebar" id="sidebar">
+
+    <!-- Logo -->
+    <div class="sidebar-logo">
+      <div class="logo-icon">📦</div>
+      <h1>PackageSort<span>A* Pathfinding Engine</span></h1>
+    </div>
+
+    <!-- Simulation Controls -->
+    <div class="control-section">
+      <div class="section-title">Simulation</div>
+      <button class="btn btn-success btn-block" id="btn-run">▶&ensp;Run A*</button>
+      <div class="btn-group">
+        <button class="btn btn-outline" id="btn-clear-path">Clear Path</button>
+        <button class="btn btn-danger" id="btn-reset">Reset All</button>
+      </div>
+      <button class="btn btn-primary btn-block" id="btn-random">🎲&ensp;Random Obstacles</button>
+    </div>
+
+    <!-- Grid Settings -->
+    <div class="control-section">
+      <div class="section-title">Grid Settings</div>
+      <div class="form-group">
+        <label for="grid-size">Grid Size</label>
+        <select id="grid-size">
+          <option value="10x20">10 × 20  (Small)</option>
+          <option value="15x30" selected>15 × 30  (Medium)</option>
+          <option value="20x40">20 × 40  (Large)</option>
+          <option value="25x50">25 × 50  (X-Large)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="speed-slider">Animation Speed: <strong id="speed-value">30ms</strong></label>
+        <input type="range" id="speed-slider" class="speed-slider" min="5" max="150" value="30" step="5" />
+      </div>
+    </div>
+
+    <!-- Draw Mode -->
+    <div class="control-section">
+      <div class="section-title">Drawing Tool</div>
+      <div class="mode-toggle">
+        <input type="radio" name="draw-mode" id="mode-wall" value="wall" checked />
+        <label for="mode-wall">🧱 Wall</label>
+
+        <input type="radio" name="draw-mode" id="mode-start" value="start" />
+        <label for="mode-start">📦 Start</label>
+
+        <input type="radio" name="draw-mode" id="mode-end" value="end" />
+        <label for="mode-end">🏁 End</label>
+
+        <input type="radio" name="draw-mode" id="mode-erase" value="erase" />
+        <label for="mode-erase">🧹 Erase</label>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="control-section">
+      <div class="section-title">Legend</div>
+      <div class="legend-grid">
+        <div class="legend-item"><div class="legend-swatch start"></div>Start (Package)</div>
+        <div class="legend-item"><div class="legend-swatch end"></div>Destination (Bin)</div>
+        <div class="legend-item"><div class="legend-swatch wall"></div>Wall / Rack</div>
+        <div class="legend-item"><div class="legend-swatch empty"></div>Empty</div>
+        <div class="legend-item"><div class="legend-swatch open"></div>Open Set</div>
+        <div class="legend-item"><div class="legend-swatch closed"></div>Closed Set</div>
+        <div class="legend-item"><div class="legend-swatch path"></div>Shortest Path</div>
+        <div class="legend-item"><div class="legend-swatch package"></div>Package</div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="control-section">
+      <div class="section-title">Statistics</div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="stat-explored">0</div>
+          <div class="stat-label">Cells Explored</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-path-len">0</div>
+          <div class="stat-label">Path Length</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-time">0ms</div>
+          <div class="stat-label">Compute Time</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-cost">0</div>
+          <div class="stat-label">Total Cost</div>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="main-content">
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <h2>Warehouse Floor Plan</h2>
+      <span class="badge badge-idle" id="status-badge">Ready</span>
+    </div>
+
+    <!-- Grid Visualisation -->
+    <div class="grid-container">
+      <div id="grid"></div>
+    </div>
+
+    <!-- Activity Log -->
+    <div class="log-panel">
+      <h3>Activity Log</h3>
+      <div id="log-list"></div>
+    </div>
+
+  </main>
+
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
